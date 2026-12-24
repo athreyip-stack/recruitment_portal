@@ -28,8 +28,8 @@ Open **http://localhost:4100**. Press Ctrl+C in the terminal to stop. If the por
 | Command | What it does |
 |---|---|
 | `npm start` | Starts the portal |
-| `npm test` | Runs the 44 server checks |
-| `npm run validate` | Runs 11 browser cases and the 44 server checks, then writes the evidence and `QA-REPORT.md`. Needs Google Chrome |
+| `npm test` | Runs the 46 server checks |
+| `npm run validate` | Runs 11 browser cases and the 46 server checks, then writes the evidence and `QA-REPORT.md`. Needs Google Chrome |
 | `npm run release-check` | Runs both. Do this before every deployment: it stops with an error if anything fails |
 | `npm run reset` | Deletes the working copy, so the next start uses the original data (stop the portal first) |
 
@@ -102,9 +102,10 @@ No values are missing. The missing-value tests blank one date in a temporary cop
 ## Limitations
 
 - **Choosing a pass stands in for signing in.** Anyone can choose any pass, so this shows permissions, not proof of identity. Real use needs real accounts.
-- Everyone using the same running portal shares one set of data.
+- On localhost, everyone using the running portal shares one set of data.
 - The door log and the list of handed-back passes are kept in memory, so a restart clears them. A pass lasts 8 hours.
-- **On the live demo, applications are kept in memory too.** Vercel can restart the server or run more than one copy, so moves can go back to the original data, and a handed-back pass could work again until it expires.
+- **On the live demo, each visitor has their own copy of the data**, kept in a signed cookie for 8 hours, because Vercel can run several servers that share no memory. Editing the cookie does not work, but restoring an older one brings back that visitor's older data. A handed-back pass could also work again on another server until it expires.
+- The live demo's door log keeps about the last 10 attempts.
 - The page does not refresh by itself when someone else moves an application.
 - The portal needs a running Node.js server. A files-only host such as GitHub Pages cannot enforce the rules.
 
@@ -115,8 +116,9 @@ server.js             starts the portal on port 4100
 api/index.js          starts the portal on Vercel
 vercel.json           Vercel settings
 src/access.js         passes and permissions
+src/visitor-copy.js   each visitor's own data on the live demo
 src/portal.js         the server: page, passes, guard, door log
-src/checks.js         the 44 server checks
+src/checks.js         the 46 server checks
 application-api/      the applications API: data, input checks and move rules
 public/               the page
 data/original/        supplied files, unchanged

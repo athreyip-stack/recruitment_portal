@@ -123,8 +123,8 @@ ${good === all.length ? 'All cases passed, so this version is ready for a demo d
 |---|---|---|
 | Browser | ${rows.length} | Does a person see the right result, and does the data stay correct? |
 | Moves | 27 | Every status to every status, with a Recruiter pass, a Viewer pass and no pass |
-| Access | 10 | Can the guard be tricked with a made-up, edited, claimed or returned pass? |
-| Input | 7 | Normal, missing, empty and unreadable input |
+| Access | 11 | Can the guard be tricked with a made-up, edited, claimed or returned pass? |
+| Input and data | 8 | Normal, missing, empty and unreadable input, and data that stays correct |
 
 Each case starts with a fresh copy of the original data. After every attempted move, the stored status is read back from the server, so a refusal counts only if nothing changed.
 
@@ -161,6 +161,7 @@ ${api('input')}
 |---|---|---|
 | Choosing a pass sent an "erase" cookie just before the new one. Clients that read only the first cookie were treated as having no pass | First run of the server checks: 42 of 44 automated tests failed | \`src/access.js\` now cancels the old pass and sends one cookie |
 | After every selection or move, the keyboard lost its place on the page | Repeating the browser cases on the live demo | \`public/js/plan.js\` now returns focus to the same button. T11 was added to check it |
+| On the live demo, a move was reported as allowed but the application stayed where it was. Vercel was running several copies of the server, each with its own data | Repeating the browser cases on the live demo | Each visitor's statuses and door log now travel in a signed cookie (\`src/visitor-copy.js\`). D08 and A11 were added to check it |
 
 ## Were the tests able to fail?
 

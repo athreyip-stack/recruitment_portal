@@ -6,7 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const { createApp } = require('../application-api/src/app');
-const { PASSES, createPassDesk, decide } = require('./access');
+const { PASSES, passKey, createPassDesk, decide } = require('./access');
+const { createVisitorCopies } = require('./visitor-copy');
 
 const root = path.join(__dirname, '..');
 const SAVED_CHECKS = path.join(root, 'output', 'evidence', 'api-checks.json');
@@ -14,12 +15,14 @@ const SAVED_CHECKS = path.join(root, 'output', 'evidence', 'api-checks.json');
 function createPortal({
   dataDir = path.join(root, 'data', 'original'),
   workingFile = path.join(root, 'output', 'applications.working.json'),
+  visitorCopies = false, // true on the live demo: every visitor has their own data
+  key = passKey(),
 } = {}) {
   const app = express();
-  const api = createApp({ dataDir, workingFile, publicDir: false });
-  const { store } = api.locals;
-  const desk = createPassDesk();
-  const log = [];
+  const desk = createPassDesk(key);
+  const visitors = visitorCopies ? createVisitorCopies(key) : null;
+  const newApi = () => createApp({ dataDir, workingFile: visitors ? null : workingFile, publicDir: false });
+  const shared = visitors ? null : { api: newApi(), log: [] };
   let checks = null;
   let running = null;
 
@@ -59,28 +62,35 @@ function createPortal({
     const address = req.baseUrl + req.path;
     const answer = decide(role, req.method, address);
     const target = /^\/api\/applications\/([A-Za-z0-9-]+)\/status$/.exec(address);
+    const work = shared || { api: newApi() };
+    const { store } = work.api.locals;
+    if (visitors) work.log = visitors.load(req, store);
+    res.locals.work = work;
     const before = target && store.get(target[1]);
     const from = before ? before.status : null;
     const changes = req.method !== 'GET';
 
-    res.on('finish', () => {
-      if (address === '/api/checks' || (!changes && res.statusCode < 400)) return;
-      const to = target && req.body && typeof req.body.status === 'string' ? req.body.status.slice(0, 20) : null;
-      log.unshift({
-        at: new Date().toISOString(),
-        pass: role,
-        action: answer.rule ? answer.rule.says : 'Open an unknown address',
-        application_id: before ? before.application_id : null,
-        from: role ? from : null,
-        to,
-        allowed: res.statusCode < 400,
-        status: res.statusCode,
-        reason: res.locals.reason || null,
-      });
-      log.length = Math.min(log.length, 60);
-    });
     const send = res.json.bind(res);
-    res.json = (body) => { if (res.statusCode >= 400 && body) res.locals.reason = body.message; return send(body); };
+    res.json = (body) => {
+      const refused = res.statusCode >= 400;
+      if (address !== '/api/checks' && (changes || refused)) {
+        const to = target && req.body && typeof req.body.status === 'string' ? req.body.status.slice(0, 20) : null;
+        work.log.unshift({
+          at: new Date().toISOString(),
+          pass: role,
+          action: answer.rule ? answer.rule.says : 'Open an unknown address',
+          application_id: before ? before.application_id : null,
+          from: role ? from : null,
+          to,
+          allowed: !refused,
+          status: res.statusCode,
+          reason: refused && body ? body.message : null,
+        });
+        work.log.length = Math.min(work.log.length, 60);
+        if (visitors) visitors.save(req, res, store, work.log);
+      }
+      return send(body);
+    };
 
     // Read the body first, so that a refused attempt can be logged with its details.
     express.json({ limit: '20kb' })(req, res, (err) => {
@@ -90,7 +100,7 @@ function createPortal({
     });
   });
 
-  app.get('/api/log', (req, res) => res.json({ items: log }));
+  app.get('/api/log', (req, res) => res.json({ items: res.locals.work.log }));
   app.post('/api/checks', async (req, res, next) => {
     try {
       const { runChecks } = require('./checks');
@@ -100,7 +110,7 @@ function createPortal({
     } catch (err) { next(err); }
   });
 
-  app.use(api);
+  app.use((req, res, next) => (res.locals.work ? res.locals.work.api(req, res, next) : next()));
   app.use(express.static(path.join(root, 'public')));
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);

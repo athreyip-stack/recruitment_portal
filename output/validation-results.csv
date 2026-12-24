@@ -47,6 +47,7 @@ A07,Viewer tries to reset the data,403; counts still 9/10/5,403; counts still 9/
 A08,Ask for a pass that does not exist,400; pass null,400; pass null,PASS,output/evidence/api-checks.json (A08)
 A09,Recruiter uses an address that is not on the list,403; counts still 10/9/5,403; counts still 10/9/5,PASS,output/evidence/api-checks.json (A09)
 A10,Viewer reads the list,200; 24 applications,200; 24 applications,PASS,output/evidence/api-checks.json (A10)
+A11,Live demo: a visitor edits their saved data,200; stored status pending,200; stored status pending,PASS,output/evidence/api-checks.json (A11)
 D01,Normal input: read the supplied file,200; 24 applications; 10/9/5,200; 24 applications; 10/9/5,PASS,output/evidence/api-checks.json (D01)
 D02,Missing input: move with no status,400; stored status pending,400; stored status pending,PASS,output/evidence/api-checks.json (D02)
 D03,Empty input: move with a blank status,400; stored status pending,400; stored status pending,PASS,output/evidence/api-checks.json (D03)
@@ -54,3 +55,4 @@ D04,Unreadable request,400; stored status pending,400; stored status pending,PAS
 D05,Move an application that does not exist,404; counts still 10/9/5,404; counts still 10/9/5,PASS,output/evidence/api-checks.json (D05)
 D06,Blank date in the source file,200; date left blank,200; date left blank,PASS,output/evidence/api-checks.json (D06)
 D07,Original file after a move,200; original file unchanged,200; original file unchanged,PASS,output/evidence/api-checks.json (D07)
+D08,"Live demo: move on one server, read from another",200; stored status open; 1 line in the door log,200; stored status open; 1 line in the door log,PASS,output/evidence/api-checks.json (D08)

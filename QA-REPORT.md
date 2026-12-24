@@ -1,6 +1,6 @@
 # QA report
 
-**Result: 55 of 55 cases passed.** Run on 2026-12-24 16:15 UTC with Node.js v22.24.0 and Chrome 159.0.8154.112. All data is synthetic.
+**Result: 57 of 57 cases passed.** Run on 2026-12-24 16:20 UTC with Node.js v22.24.0 and Chrome 159.0.8154.112. All data is synthetic.
 
 This file is written by `npm run validate` from observed results. A case passes only when the observed text is exactly the expected text.
 
@@ -14,8 +14,8 @@ All cases passed, so this version is ready for a demo deployment. The checks wer
 |---|---|---|
 | Browser | 11 | Does a person see the right result, and does the data stay correct? |
 | Moves | 27 | Every status to every status, with a Recruiter pass, a Viewer pass and no pass |
-| Access | 10 | Can the guard be tricked with a made-up, edited, claimed or returned pass? |
-| Input | 7 | Normal, missing, empty and unreadable input |
+| Access | 11 | Can the guard be tricked with a made-up, edited, claimed or returned pass? |
+| Input and data | 8 | Normal, missing, empty and unreadable input, and data that stays correct |
 
 Each case starts with a fresh copy of the original data. After every attempted move, the stored status is read back from the server, so a refusal counts only if nothing changed.
 
@@ -92,6 +92,7 @@ The expected answers are written by hand in `src/checks.js`, separately from the
 | A08 | Ask for a pass that does not exist | 400; pass null | 400; pass null | PASS | [Requests](output/evidence/api-checks.json) |
 | A09 | Recruiter uses an address that is not on the list | 403; counts still 10/9/5 | 403; counts still 10/9/5 | PASS | [Requests](output/evidence/api-checks.json) |
 | A10 | Viewer reads the list | 200; 24 applications | 200; 24 applications | PASS | [Requests](output/evidence/api-checks.json) |
+| A11 | Live demo: a visitor edits their saved data | 200; stored status pending | 200; stored status pending | PASS | [Requests](output/evidence/api-checks.json) |
 
 ## Input and data
 
@@ -104,6 +105,7 @@ The expected answers are written by hand in `src/checks.js`, separately from the
 | D05 | Move an application that does not exist | 404; counts still 10/9/5 | 404; counts still 10/9/5 | PASS | [Requests](output/evidence/api-checks.json) |
 | D06 | Blank date in the source file | 200; date left blank | 200; date left blank | PASS | [Requests](output/evidence/api-checks.json) |
 | D07 | Original file after a move | 200; original file unchanged | 200; original file unchanged | PASS | [Requests](output/evidence/api-checks.json) |
+| D08 | Live demo: move on one server, read from another | 200; stored status open; 1 line in the door log | 200; stored status open; 1 line in the door log | PASS | [Requests](output/evidence/api-checks.json) |
 
 ## Defects found and fixed during testing
 
@@ -111,6 +113,7 @@ The expected answers are written by hand in `src/checks.js`, separately from the
 |---|---|---|
 | Choosing a pass sent an "erase" cookie just before the new one. Clients that read only the first cookie were treated as having no pass | First run of the server checks: 42 of 44 automated tests failed | `src/access.js` now cancels the old pass and sends one cookie |
 | After every selection or move, the keyboard lost its place on the page | Repeating the browser cases on the live demo | `public/js/plan.js` now returns focus to the same button. T11 was added to check it |
+| On the live demo, a move was reported as allowed but the application stayed where it was. Vercel was running several copies of the server, each with its own data | Repeating the browser cases on the live demo | Each visitor's statuses and door log now travel in a signed cookie (`src/visitor-copy.js`). D08 and A11 were added to check it |
 
 ## Were the tests able to fail?
 

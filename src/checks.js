@@ -34,13 +34,16 @@ const EXPECTED_MOVES = {
 };
 const PASS_NAMES = { recruiter: 'Recruiter pass', viewer: 'Viewer pass', none: 'No pass' };
 
-async function withPortal(work, dataDir = DATA) {
-  const app = createPortal({ dataDir, workingFile: null });
-  const server = await new Promise((ok) => { const s = app.listen(0, '127.0.0.1', () => ok(s)); });
-  const base = `http://127.0.0.1:${server.address().port}`;
+// With live = true, two servers share a key but no memory, like the live demo.
+async function withPortal(work, dataDir = DATA, live = false) {
+  const key = crypto.randomBytes(32);
+  const servers = await Promise.all((live ? [1, 2] : [1]).map(() => new Promise((ok) => {
+    const s = createPortal({ dataDir, workingFile: null, visitorCopies: live, key }).listen(0, '127.0.0.1', () => ok(s));
+  })));
   const lines = [];
 
-  async function send(method, address, { body, raw, cookie, headers = {} } = {}) {
+  async function send(method, address, { body, raw, cookie, headers = {}, server = 1 } = {}) {
+    const base = `http://127.0.0.1:${servers[server - 1].address().port}`;
     const res = await fetch(base + address, {
       method,
       headers: { ...(body !== undefined || raw !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(cookie ? { Cookie: cookie } : {}), ...headers },
@@ -49,8 +52,8 @@ async function withPortal(work, dataDir = DATA) {
     const text = await res.text();
     const json = JSON.parse(text);
     const extra = Object.keys(headers).length ? ` ${JSON.stringify(headers)}` : '';
-    lines.push(`${method} ${address}${extra}${raw !== undefined ? ` ${raw}` : body !== undefined ? ` ${JSON.stringify(body)}` : ''} -> ${res.status} ${json.message || (json.items ? `${json.items.length} items` : json.application ? `status ${json.application.status}` : json.role !== undefined ? `pass ${json.role}` : 'ok')}`);
-    return { status: res.status, body: json, text, cookie: (res.headers.get('set-cookie') || '').split(';')[0] };
+    lines.push(`${live ? `Server ${server}: ` : ''}${method} ${address}${extra}${raw !== undefined ? ` ${raw}` : body !== undefined ? ` ${JSON.stringify(body)}` : ''} -> ${res.status} ${json.message || (json.items ? `${json.items.length} items` : json.application ? `status ${json.application.status}` : json.role !== undefined ? `pass ${json.role}` : 'ok')}`);
+    return { status: res.status, body: json, text, cookie: res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') };
   }
   const take = async (role) => (role === 'none' ? undefined : (await send('POST', '/api/pass', { body: { role } })).cookie);
   // What the server really holds, read with a separate recruiter pass and left out of the evidence lines.
@@ -66,8 +69,7 @@ async function withPortal(work, dataDir = DATA) {
   };
 
   try { return { observed: await work({ send, take, held }), evidence: lines }; } finally {
-    server.closeAllConnections();
-    await new Promise((ok) => server.close(ok));
+    for (const s of servers) { s.closeAllConnections(); await new Promise((ok) => { s.close(ok); }); }
   }
 }
 
@@ -140,6 +142,14 @@ const ACCESS = [
     const r = await send('GET', '/api/applications', { cookie: await take('viewer') });
     return `${r.status}; ${r.body.items.length} applications`;
   }],
+  ['Live demo: a visitor edits their saved data', '200; stored status pending', async ({ send, take }) => {
+    const pass = await take('recruiter');
+    const moved = await send('PATCH', MOVE, { cookie: pass, body: { status: 'open' } });
+    const [text, signature] = moved.cookie.replace('portal_work=', '').split('.');
+    const edited = Buffer.from(Buffer.from(text, 'base64url').toString().replace('"statuses":"o', '"statuses":"c')).toString('base64url');
+    const r = await send('GET', '/api/applications/APPLICATION-0001', { cookie: `${pass}; portal_work=${edited}.${signature}` });
+    return `${r.status}; stored status ${r.body.application.status}`;
+  }, 'live'],
 ];
 
 const INPUT = [
@@ -172,6 +182,14 @@ const INPUT = [
     const r = await send('PATCH', MOVE, { cookie: await take('recruiter'), body: { status: 'open' } });
     return `${r.status}; original file ${hash() === before ? 'unchanged' : 'changed'}`;
   }],
+  ['Live demo: move on one server, read from another', '200; stored status open; 1 line in the door log', async ({ send, take }) => {
+    const pass = await take('recruiter');
+    const moved = await send('PATCH', MOVE, { cookie: pass, body: { status: 'open' } });
+    const cookie = `${pass}; ${moved.cookie}`;
+    const r = await send('GET', '/api/applications/APPLICATION-0001', { cookie, server: 2 });
+    const log = await send('GET', '/api/log', { cookie, server: 2 });
+    return `${r.status}; stored status ${r.body.application.status}; ${log.body.items.length} line in the door log`;
+  }, 'live'],
 ];
 
 // A temporary copy of the data in which APPLICATION-0003 has no submitted date.
@@ -185,8 +203,8 @@ function blankDateCopy() {
 
 async function runChecks() {
   const blank = blankDateCopy();
-  const listed = (rows, group, letter) => rows.map(([name, expected, work, data], i) => ({
-    id: `${letter}${String(i + 1).padStart(2, '0')}`, group, name, expected, run: () => withPortal(work, data ? blank : DATA),
+  const listed = (rows, group, letter) => rows.map(([name, expected, work, kind], i) => ({
+    id: `${letter}${String(i + 1).padStart(2, '0')}`, group, name, expected, run: () => withPortal(work, kind === 'blank' ? blank : DATA, kind === 'live'),
   }));
   const results = [];
   try {

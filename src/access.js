@@ -37,7 +37,7 @@ function passKey() {
 }
 
 // A pass is "role.until.id.signature". Changing any part breaks the signature.
-function createPassDesk(key = passKey()) {
+function createPassDesk(key) {
   const returned = new Map(); // id of a pass handed back -> when it would have expired
   const sign = (text) => crypto.createHmac('sha256', key).update(text).digest('hex');
 
@@ -90,4 +90,4 @@ function decide(role, method, path) {
   return { ok: true, rule };
 }
 
-module.exports = { PASSES, createPassDesk, decide };
+module.exports = { PASSES, passKey, createPassDesk, decide };

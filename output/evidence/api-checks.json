@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-24T16:15:31.948Z",
+  "ran_at": "2026-12-24T16:20:14.261Z",
   "results": [
     {
       "id": "M01",
@@ -579,6 +579,19 @@
       "passed": true
     },
     {
+      "id": "A11",
+      "group": "access",
+      "name": "Live demo: a visitor edits their saved data",
+      "expected": "200; stored status pending",
+      "observed": "200; stored status pending",
+      "evidence": [
+        "Server 1: POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "Server 1: PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 200 status open",
+        "Server 1: GET /api/applications/APPLICATION-0001 -> 200 status pending"
+      ],
+      "passed": true
+    },
+    {
       "id": "D01",
       "group": "input",
       "name": "Normal input: read the supplied file",
@@ -664,6 +677,20 @@
       "evidence": [
         "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
         "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 200 status open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D08",
+      "group": "input",
+      "name": "Live demo: move on one server, read from another",
+      "expected": "200; stored status open; 1 line in the door log",
+      "observed": "200; stored status open; 1 line in the door log",
+      "evidence": [
+        "Server 1: POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "Server 1: PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 200 status open",
+        "Server 2: GET /api/applications/APPLICATION-0001 -> 200 status open",
+        "Server 2: GET /api/log -> 200 1 items"
       ],
       "passed": true
     }
