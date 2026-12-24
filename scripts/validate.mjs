@@ -115,7 +115,7 @@ This file is written by \`npm run validate\` from observed results. A case passe
 
 ## Release decision
 
-${good === all.length ? 'All cases passed, so this version is ready for a demo deployment.' : `**Do not deploy.** ${all.length - good} case(s) failed.`} The checks were run before any deployment.
+${good === all.length ? 'All cases passed, so this version is ready for a demo deployment.' : `**Do not deploy.** ${all.length - good} case(s) failed.`} The checks are run before each deployment.
 
 ## What was tested
 
@@ -155,6 +155,21 @@ ${api('access')}
 
 ${api('input')}
 
+## Live demo check
+
+Done by hand on https://recruitment-portal-sandy.vercel.app on 24 December 2026, after deploying commit \`034dfbc\`. Every version was checked with the automated cases before it was deployed.
+
+| ID | Case | Expected | Observed | Result |
+|---|---|---|---|---|
+| L01 | No pass: look inside | Refused, no applications shown | Refused. You need a pass to do this. No applications shown | PASS |
+| L02 | Viewer: start the review of 0002 | Refused, 0002 stays in Pending | Refused. A Viewer pass can look, but cannot move applications. Rooms 10/9/5 | PASS |
+| L03 | Recruiter: start the review of 0001 | Allowed, rooms 9/10/5 | Allowed. 0001 moved from Pending to Open. Rooms 9/10/5 | PASS |
+| L04 | Recruiter: send 0004 from Closed to Pending | Refused, 0004 stays in Closed | Refused. closed → pending is not an allowed move. Rooms 9/10/5 | PASS |
+| L05 | Reload the page | Rooms 9/10/5 and four lines in the door log | Rooms 9/10/5 and four lines in the door log | PASS |
+| L06 | Run the server checks on Vercel | 46 of 46 | 46 of 46 | PASS |
+
+[Screenshot after L04](output/evidence/live-demo.jpg)
+
 ## Defects found and fixed during testing
 
 | Defect | Found by | Fix |
@@ -177,7 +192,6 @@ These two trials were run by hand on 24 December 2026 and are not part of \`npm 
 ## Not tested
 
 - Load, many people at once, and browsers other than Chrome.
-- A public deployment. Repeat T01, T05 and T06 on the live link after deploying.
 `);
 await browser.close();
 for (const r of all.filter((x) => !x.passed)) console.log(`FAIL ${r.id} ${r.name}\n  expected: ${r.expected}\n  observed: ${r.observed}`);

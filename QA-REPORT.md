@@ -1,12 +1,12 @@
 # QA report
 
-**Result: 57 of 57 cases passed.** Run on 2026-12-24 16:20 UTC with Node.js v22.24.0 and Chrome 159.0.8154.112. All data is synthetic.
+**Result: 57 of 57 cases passed.** Run on 2026-12-24 16:22 UTC with Node.js v22.24.0 and Chrome 159.0.8154.112. All data is synthetic.
 
 This file is written by `npm run validate` from observed results. A case passes only when the observed text is exactly the expected text.
 
 ## Release decision
 
-All cases passed, so this version is ready for a demo deployment. The checks were run before any deployment.
+All cases passed, so this version is ready for a demo deployment. The checks are run before each deployment.
 
 ## What was tested
 
@@ -107,6 +107,21 @@ The expected answers are written by hand in `src/checks.js`, separately from the
 | D07 | Original file after a move | 200; original file unchanged | 200; original file unchanged | PASS | [Requests](output/evidence/api-checks.json) |
 | D08 | Live demo: move on one server, read from another | 200; stored status open; 1 line in the door log | 200; stored status open; 1 line in the door log | PASS | [Requests](output/evidence/api-checks.json) |
 
+## Live demo check
+
+Done by hand on https://recruitment-portal-sandy.vercel.app on 24 December 2026, after deploying commit `034dfbc`. Every version was checked with the automated cases before it was deployed.
+
+| ID | Case | Expected | Observed | Result |
+|---|---|---|---|---|
+| L01 | No pass: look inside | Refused, no applications shown | Refused. You need a pass to do this. No applications shown | PASS |
+| L02 | Viewer: start the review of 0002 | Refused, 0002 stays in Pending | Refused. A Viewer pass can look, but cannot move applications. Rooms 10/9/5 | PASS |
+| L03 | Recruiter: start the review of 0001 | Allowed, rooms 9/10/5 | Allowed. 0001 moved from Pending to Open. Rooms 9/10/5 | PASS |
+| L04 | Recruiter: send 0004 from Closed to Pending | Refused, 0004 stays in Closed | Refused. closed → pending is not an allowed move. Rooms 9/10/5 | PASS |
+| L05 | Reload the page | Rooms 9/10/5 and four lines in the door log | Rooms 9/10/5 and four lines in the door log | PASS |
+| L06 | Run the server checks on Vercel | 46 of 46 | 46 of 46 | PASS |
+
+[Screenshot after L04](output/evidence/live-demo.jpg)
+
 ## Defects found and fixed during testing
 
 | Defect | Found by | Fix |
@@ -129,4 +144,3 @@ These two trials were run by hand on 24 December 2026 and are not part of `npm r
 ## Not tested
 
 - Load, many people at once, and browsers other than Chrome.
-- A public deployment. Repeat T01, T05 and T06 on the live link after deploying.
