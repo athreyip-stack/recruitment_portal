@@ -1,6 +1,6 @@
 # QA report
 
-**Result: 54 of 54 cases passed.** Run on 2026-12-24 16:08 UTC with Node.js v22.24.0 and Chrome 159.0.8154.112. All data is synthetic.
+**Result: 55 of 55 cases passed.** Run on 2026-12-24 16:15 UTC with Node.js v22.24.0 and Chrome 159.0.8154.112. All data is synthetic.
 
 This file is written by `npm run validate` from observed results. A case passes only when the observed text is exactly the expected text.
 
@@ -12,7 +12,7 @@ All cases passed, so this version is ready for a demo deployment. The checks wer
 
 | Area | Cases | Question |
 |---|---|---|
-| Browser | 10 | Does a person see the right result, and does the data stay correct? |
+| Browser | 11 | Does a person see the right result, and does the data stay correct? |
 | Moves | 27 | Every status to every status, with a Recruiter pass, a Viewer pass and no pass |
 | Access | 10 | Can the guard be tricked with a made-up, edited, claimed or returned pass? |
 | Input | 7 | Normal, missing, empty and unreadable input |
@@ -44,6 +44,7 @@ The expected answers are written by hand in `src/checks.js`, separately from the
 | T08 | Pass handed back: applications leave the screen | Before 24 on screen; after 0 on screen | Before 24 on screen; after 0 on screen | PASS | [Screenshot](output/evidence/T08.png) |
 | T09 | Door log: allowed and refused attempts are both recorded | Refused, Viewer, 0001: Pending to Open; Allowed, Recruiter, 0001: Pending to Open | Refused, Viewer, 0001: Pending to Open; Allowed, Recruiter, 0001: Pending to Open | PASS | [Screenshot](output/evidence/T09.png) |
 | T10 | Reset after a change | Rooms 9/10/5, then 10/9/5 | Rooms 9/10/5, then 10/9/5 | PASS | [Screenshot](output/evidence/T10.png) |
+| T11 | Keyboard only: a Recruiter selects 0001 and opens Start review | Focus stays on 0001, then on Start review; rooms 9/10/5 | Focus stays on 0001, then on Start review; rooms 9/10/5 | PASS | [Screenshot](output/evidence/T11.png) |
 
 ## Invalid moves and permissions
 
@@ -109,6 +110,7 @@ The expected answers are written by hand in `src/checks.js`, separately from the
 | Defect | Found by | Fix |
 |---|---|---|
 | Choosing a pass sent an "erase" cookie just before the new one. Clients that read only the first cookie were treated as having no pass | First run of the server checks: 42 of 44 automated tests failed | `src/access.js` now cancels the old pass and sends one cookie |
+| After every selection or move, the keyboard lost its place on the page | Repeating the browser cases on the live demo | `public/js/plan.js` now returns focus to the same button. T11 was added to check it |
 
 ## Were the tests able to fail?
 

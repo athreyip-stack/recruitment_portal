@@ -2,7 +2,13 @@
 
 A recruitment portal drawn as a floor plan. The three statuses are rooms, the allowed moves are doors, and your pass decides which doors open. Locked doors can still be tried: the request really goes to the server, and the server refuses it.
 
-**All records are synthetic practice data.** The test results are in the [QA report](QA-REPORT.md).
+**All records are synthetic practice data.**
+
+| | |
+|---|---|
+| **Live demo** | **https://recruitment-portal-sandy.vercel.app** |
+| **QA report** | [QA-REPORT.md](QA-REPORT.md) |
+| **Repository** | https://github.com/athreyip-stack/recruitment_portal |
 
 ![A Viewer pass is refused at the door](output/evidence/T05.png)
 
@@ -23,7 +29,7 @@ Open **http://localhost:4100**. Press Ctrl+C in the terminal to stop. If the por
 |---|---|
 | `npm start` | Starts the portal |
 | `npm test` | Runs the 44 server checks |
-| `npm run validate` | Runs 10 browser cases and the 44 server checks, then writes the evidence and `QA-REPORT.md`. Needs Google Chrome |
+| `npm run validate` | Runs 11 browser cases and the 44 server checks, then writes the evidence and `QA-REPORT.md`. Needs Google Chrome |
 | `npm run release-check` | Runs both. Do this before every deployment: it stops with an error if anything fails |
 | `npm run reset` | Deletes the working copy, so the next start uses the original data (stop the portal first) |
 
@@ -66,7 +72,7 @@ The server signs each pass it gives out, and refuses a pass that was made up, ed
 The live demo runs on Vercel. `vercel.json` serves `public/` as files and sends every `/api` request to `api/index.js`, which runs the same server code and guard as on localhost.
 
 1. Run `npm run release-check`. Deploy only if everything passes.
-2. Push to `main`.
+2. Push to `main`, then start a new deployment in Vercel. Pushing alone does not update the live demo, because the Vercel project is not linked to GitHub. Its build fetches the latest `main` from this repository.
 3. During the build, `scripts/make-pass-key.js` makes a new random key for signing passes. It is never in the repository.
 
 ## From original input to output

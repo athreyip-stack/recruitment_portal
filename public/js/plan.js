@@ -155,7 +155,13 @@ function hint() {
 const current = () => state.items.find((a) => a.application_id === state.picked) || null;
 function say(kind, text) { state.result = { kind, text }; drawSide(); }
 function pick(id) { state.picked = state.picked === id ? null : id; state.result = null; draw(); }
-function draw() { drawRooms(); drawDoors(); drawSide(); }
+// Drawing replaces the buttons, so put the keyboard back where it was.
+function draw() {
+  const { door, id } = document.activeElement ? document.activeElement.dataset : {};
+  drawRooms(); drawDoors(); drawSide();
+  const again = door ? document.querySelector(`[data-door="${door}"]`) : id ? document.querySelector(`[data-id="${id}"]`) : null;
+  if (again) again.focus({ preventScroll: true });
+}
 
 async function attempt(send, action, extra = {}) {
   const answer = await send();

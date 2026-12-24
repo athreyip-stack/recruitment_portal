@@ -66,6 +66,13 @@ const CASES = [
     const changed = await counts(p); await p.click('#reset'); await result(p, 'Allowed. The original');
     return `Rooms ${changed}, then ${await counts(p)}`;
   }],
+  ['T11', 'Keyboard only: a Recruiter selects 0001 and opens Start review', 'Focus stays on 0001, then on Start review; rooms 9/10/5', async (p) => {
+    const focus = () => p.evaluate(() => { const d = document.activeElement.dataset; return d.id ? d.id.slice(-4) : d.door === 'pending-open' ? 'Start review' : 'nothing'; });
+    await pass(p, 'recruiter'); await p.waitForSelector('.desk');
+    await p.focus('[data-id=APPLICATION-0001]'); await p.keyboard.press('Enter'); const first = await focus();
+    await p.focus('[data-door=pending-open]'); await p.keyboard.press('Enter'); await result(p, 'Allowed. 0001');
+    return `Focus stays on ${first}, then on ${await focus()}; rooms ${await counts(p)}`;
+  }],
 ];
 
 async function launch() {
@@ -153,6 +160,7 @@ ${api('input')}
 | Defect | Found by | Fix |
 |---|---|---|
 | Choosing a pass sent an "erase" cookie just before the new one. Clients that read only the first cookie were treated as having no pass | First run of the server checks: 42 of 44 automated tests failed | \`src/access.js\` now cancels the old pass and sends one cookie |
+| After every selection or move, the keyboard lost its place on the page | Repeating the browser cases on the live demo | \`public/js/plan.js\` now returns focus to the same button. T11 was added to check it |
 
 ## Were the tests able to fail?
 

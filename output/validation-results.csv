@@ -9,6 +9,7 @@ T07,Unauthorized: a visitor with no pass tries to move 0001,Refused. You need a 
 T08,Pass handed back: applications leave the screen,Before 24 on screen; after 0 on screen,Before 24 on screen; after 0 on screen,PASS,output/evidence/T08.png
 T09,Door log: allowed and refused attempts are both recorded,"Refused, Viewer, 0001: Pending to Open; Allowed, Recruiter, 0001: Pending to Open","Refused, Viewer, 0001: Pending to Open; Allowed, Recruiter, 0001: Pending to Open",PASS,output/evidence/T09.png
 T10,Reset after a change,"Rooms 9/10/5, then 10/9/5","Rooms 9/10/5, then 10/9/5",PASS,output/evidence/T10.png
+T11,Keyboard only: a Recruiter selects 0001 and opens Start review,"Focus stays on 0001, then on Start review; rooms 9/10/5","Focus stays on 0001, then on Start review; rooms 9/10/5",PASS,output/evidence/T11.png
 M01,Recruiter pass: pending to pending,409; stored status pending,409; stored status pending,PASS,output/evidence/api-checks.json (M01)
 M02,Recruiter pass: pending to open,200; stored status open,200; stored status open,PASS,output/evidence/api-checks.json (M02)
 M03,Recruiter pass: pending to closed,200; stored status closed,200; stored status closed,PASS,output/evidence/api-checks.json (M03)
