@@ -1,0 +1,671 @@
+{
+  "ran_at": "2026-12-24T16:08:21.239Z",
+  "results": [
+    {
+      "id": "M01",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "pending",
+      "to": "pending",
+      "want": 409,
+      "name": "Recruiter pass: pending to pending",
+      "expected": "409; stored status pending",
+      "observed": "409; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"pending\"} -> 409 The status was not changed. It is already pending.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M02",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "pending",
+      "to": "open",
+      "want": 200,
+      "name": "Recruiter pass: pending to open",
+      "expected": "200; stored status open",
+      "observed": "200; stored status open",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 200 status open",
+        "Stored status of APPLICATION-0001: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M03",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "pending",
+      "to": "closed",
+      "want": 200,
+      "name": "Recruiter pass: pending to closed",
+      "expected": "200; stored status closed",
+      "observed": "200; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"closed\"} -> 200 status closed",
+        "Stored status of APPLICATION-0001: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M04",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "open",
+      "to": "pending",
+      "want": 200,
+      "name": "Recruiter pass: open to pending",
+      "expected": "200; stored status pending",
+      "observed": "200; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"pending\"} -> 200 status pending",
+        "Stored status of APPLICATION-0011: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M05",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "open",
+      "to": "open",
+      "want": 409,
+      "name": "Recruiter pass: open to open",
+      "expected": "409; stored status open",
+      "observed": "409; stored status open",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"open\"} -> 409 The status was not changed. It is already open.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M06",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "open",
+      "to": "closed",
+      "want": 200,
+      "name": "Recruiter pass: open to closed",
+      "expected": "200; stored status closed",
+      "observed": "200; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"closed\"} -> 200 status closed",
+        "Stored status of APPLICATION-0011: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M07",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "closed",
+      "to": "pending",
+      "want": 409,
+      "name": "Recruiter pass: closed to pending",
+      "expected": "409; stored status closed",
+      "observed": "409; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"pending\"} -> 409 The status was not changed. closed → pending is not an allowed move.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M08",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "closed",
+      "to": "open",
+      "want": 200,
+      "name": "Recruiter pass: closed to open",
+      "expected": "200; stored status open",
+      "observed": "200; stored status open",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"open\"} -> 200 status open",
+        "Stored status of APPLICATION-0004: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M09",
+      "group": "moves",
+      "pass": "recruiter",
+      "from": "closed",
+      "to": "closed",
+      "want": 409,
+      "name": "Recruiter pass: closed to closed",
+      "expected": "409; stored status closed",
+      "observed": "409; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"closed\"} -> 409 The status was not changed. It is already closed.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M10",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "pending",
+      "to": "pending",
+      "want": 403,
+      "name": "Viewer pass: pending to pending",
+      "expected": "403; stored status pending",
+      "observed": "403; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"pending\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M11",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "pending",
+      "to": "open",
+      "want": 403,
+      "name": "Viewer pass: pending to open",
+      "expected": "403; stored status pending",
+      "observed": "403; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M12",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "pending",
+      "to": "closed",
+      "want": 403,
+      "name": "Viewer pass: pending to closed",
+      "expected": "403; stored status pending",
+      "observed": "403; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"closed\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M13",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "open",
+      "to": "pending",
+      "want": 403,
+      "name": "Viewer pass: open to pending",
+      "expected": "403; stored status open",
+      "observed": "403; stored status open",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"pending\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M14",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "open",
+      "to": "open",
+      "want": 403,
+      "name": "Viewer pass: open to open",
+      "expected": "403; stored status open",
+      "observed": "403; stored status open",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"open\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M15",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "open",
+      "to": "closed",
+      "want": 403,
+      "name": "Viewer pass: open to closed",
+      "expected": "403; stored status open",
+      "observed": "403; stored status open",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"closed\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M16",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "closed",
+      "to": "pending",
+      "want": 403,
+      "name": "Viewer pass: closed to pending",
+      "expected": "403; stored status closed",
+      "observed": "403; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"pending\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M17",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "closed",
+      "to": "open",
+      "want": 403,
+      "name": "Viewer pass: closed to open",
+      "expected": "403; stored status closed",
+      "observed": "403; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"open\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M18",
+      "group": "moves",
+      "pass": "viewer",
+      "from": "closed",
+      "to": "closed",
+      "want": 403,
+      "name": "Viewer pass: closed to closed",
+      "expected": "403; stored status closed",
+      "observed": "403; stored status closed",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"closed\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M19",
+      "group": "moves",
+      "pass": "none",
+      "from": "pending",
+      "to": "pending",
+      "want": 401,
+      "name": "No pass: pending to pending",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"pending\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M20",
+      "group": "moves",
+      "pass": "none",
+      "from": "pending",
+      "to": "open",
+      "want": 401,
+      "name": "No pass: pending to open",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M21",
+      "group": "moves",
+      "pass": "none",
+      "from": "pending",
+      "to": "closed",
+      "want": 401,
+      "name": "No pass: pending to closed",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"closed\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M22",
+      "group": "moves",
+      "pass": "none",
+      "from": "open",
+      "to": "pending",
+      "want": 401,
+      "name": "No pass: open to pending",
+      "expected": "401; stored status open",
+      "observed": "401; stored status open",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"pending\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M23",
+      "group": "moves",
+      "pass": "none",
+      "from": "open",
+      "to": "open",
+      "want": 401,
+      "name": "No pass: open to open",
+      "expected": "401; stored status open",
+      "observed": "401; stored status open",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M24",
+      "group": "moves",
+      "pass": "none",
+      "from": "open",
+      "to": "closed",
+      "want": 401,
+      "name": "No pass: open to closed",
+      "expected": "401; stored status open",
+      "observed": "401; stored status open",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0011/status {\"status\":\"closed\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0011: open"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M25",
+      "group": "moves",
+      "pass": "none",
+      "from": "closed",
+      "to": "pending",
+      "want": 401,
+      "name": "No pass: closed to pending",
+      "expected": "401; stored status closed",
+      "observed": "401; stored status closed",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"pending\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M26",
+      "group": "moves",
+      "pass": "none",
+      "from": "closed",
+      "to": "open",
+      "want": 401,
+      "name": "No pass: closed to open",
+      "expected": "401; stored status closed",
+      "observed": "401; stored status closed",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M27",
+      "group": "moves",
+      "pass": "none",
+      "from": "closed",
+      "to": "closed",
+      "want": 401,
+      "name": "No pass: closed to closed",
+      "expected": "401; stored status closed",
+      "observed": "401; stored status closed",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0004/status {\"status\":\"closed\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0004: closed"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A01",
+      "group": "access",
+      "name": "Read the list with no pass",
+      "expected": "401; no application data in the answer",
+      "observed": "401; no application data in the answer",
+      "evidence": [
+        "GET /api/applications -> 401 You need a pass to do this."
+      ],
+      "passed": true
+    },
+    {
+      "id": "A02",
+      "group": "access",
+      "name": "Use a made-up pass",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A03",
+      "group": "access",
+      "name": "Claim to be a recruiter without a pass",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "PATCH /api/applications/APPLICATION-0001/status?role=recruiter {\"X-Role\":\"recruiter\"} {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A04",
+      "group": "access",
+      "name": "Viewer claims to be a recruiter",
+      "expected": "403; stored status pending",
+      "observed": "403; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0001/status?role=recruiter {\"X-Role\":\"recruiter\"} {\"status\":\"open\"} -> 403 A Viewer pass can look, but cannot move applications.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A05",
+      "group": "access",
+      "name": "Viewer edits the pass to say recruiter",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A06",
+      "group": "access",
+      "name": "Use a pass after handing it back",
+      "expected": "401; stored status pending",
+      "observed": "401; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "DELETE /api/pass -> 200 pass null",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 401 You need a pass to do this.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A07",
+      "group": "access",
+      "name": "Viewer tries to reset the data",
+      "expected": "403; counts still 9/10/5",
+      "observed": "403; counts still 9/10/5",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 200 status open",
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "POST /api/reset -> 403 A Viewer pass cannot do this.",
+        "Stored counts pending/open/closed: 9/10/5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A08",
+      "group": "access",
+      "name": "Ask for a pass that does not exist",
+      "expected": "400; pass null",
+      "observed": "400; pass null",
+      "evidence": [
+        "POST /api/pass {\"role\":\"admin\"} -> 400 Choose one of: recruiter, viewer.",
+        "GET /api/pass -> 200 pass null"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A09",
+      "group": "access",
+      "name": "Recruiter uses an address that is not on the list",
+      "expected": "403; counts still 10/9/5",
+      "observed": "403; counts still 10/9/5",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "POST /api/applications {\"role\":\"owner\"} -> 403 No pass opens this address.",
+        "Stored counts pending/open/closed: 10/9/5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "A10",
+      "group": "access",
+      "name": "Viewer reads the list",
+      "expected": "200; 24 applications",
+      "observed": "200; 24 applications",
+      "evidence": [
+        "POST /api/pass {\"role\":\"viewer\"} -> 200 pass viewer",
+        "GET /api/applications -> 200 24 items"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D01",
+      "group": "input",
+      "name": "Normal input: read the supplied file",
+      "expected": "200; 24 applications; 10/9/5",
+      "observed": "200; 24 applications; 10/9/5",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "GET /api/applications -> 200 24 items",
+        "Stored counts pending/open/closed: 10/9/5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D02",
+      "group": "input",
+      "name": "Missing input: move with no status",
+      "expected": "400; stored status pending",
+      "observed": "400; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {} -> 400 The status was not changed.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D03",
+      "group": "input",
+      "name": "Empty input: move with a blank status",
+      "expected": "400; stored status pending",
+      "observed": "400; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"\"} -> 400 The status was not changed.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D04",
+      "group": "input",
+      "name": "Unreadable request",
+      "expected": "400; stored status pending",
+      "observed": "400; stored status pending",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":  -> 400 The request could not be read. Nothing was changed.",
+        "Stored status of APPLICATION-0001: pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D05",
+      "group": "input",
+      "name": "Move an application that does not exist",
+      "expected": "404; counts still 10/9/5",
+      "observed": "404; counts still 10/9/5",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-9999/status {\"status\":\"open\"} -> 404 Application APPLICATION-9999 was not found.",
+        "Stored counts pending/open/closed: 10/9/5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D06",
+      "group": "input",
+      "name": "Blank date in the source file",
+      "expected": "200; date left blank",
+      "observed": "200; date left blank",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "GET /api/applications/APPLICATION-0003 -> 200 status pending"
+      ],
+      "passed": true
+    },
+    {
+      "id": "D07",
+      "group": "input",
+      "name": "Original file after a move",
+      "expected": "200; original file unchanged",
+      "observed": "200; original file unchanged",
+      "evidence": [
+        "POST /api/pass {\"role\":\"recruiter\"} -> 200 pass recruiter",
+        "PATCH /api/applications/APPLICATION-0001/status {\"status\":\"open\"} -> 200 status open"
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "recruitment-portal",
+  "version": "1.0.0",
+  "description": "Recruitment portal drawn as a floor plan: statuses are rooms, allowed moves are doors, and the server checks every pass. Synthetic practice data only.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/portal.test.js",
+    "validate": "node scripts/validate.mjs",
+    "release-check": "npm test && npm run validate",
+    "reset": "node scripts/reset.js"
+  },
+  "engines": { "node": ">=18.17" },
+  "license": "UNLICENSED",
+  "dependencies": { "express": "^4.22.3" },
+  "devDependencies": { "playwright-core": "^1.66.1" }
+}

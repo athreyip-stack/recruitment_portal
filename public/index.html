@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recruitment portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2323343b'/%3E%3Cpath d='M8 26V8M8 8a18 18 0 0 1 17 18' fill='none' stroke='%23ffd45c' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Recruitment portal</h1>
+    <nav class="tabs" aria-label="Pages">
+      <button type="button" data-tab="plan" aria-current="page">Floor plan</button>
+      <button type="button" data-tab="report">Test report</button>
+    </nav>
+    <div class="passes" role="group" aria-label="Choose your pass">
+      <button type="button" class="pass" data-pass="recruiter"><b>Recruiter</b><span>Can move applications</span></button>
+      <button type="button" class="pass" data-pass="viewer"><b>Viewer</b><span>Can only look</span></button>
+      <button type="button" class="pass" data-pass=""><b>No pass</b><span>Stays outside</span></button>
+    </div>
+  </header>
+
+  <main id="plan-page" class="page">
+    <div class="plan">
+      <section class="room pending" data-room="pending"><h2></h2><div class="desks"></div></section>
+      <section class="room open" data-room="open"><h2></h2><div class="desks"></div></section>
+      <section class="room closed" data-room="closed"><h2></h2><div class="desks"></div></section>
+      <div class="hall upright" id="hall-a"></div>
+      <div class="hall flat left" id="hall-b"></div>
+      <div class="hall flat right" id="hall-c"></div>
+    </div>
+    <aside class="side">
+      <div id="result" class="result" role="status"></div>
+      <section id="card" class="card" aria-label="Selected application"></section>
+      <section class="log" aria-label="Door log">
+        <h2>Door log</h2>
+        <ol id="log"></ol>
+      </section>
+      <button type="button" id="reset" class="plain">Reset data</button>
+    </aside>
+  </main>
+
+  <main id="report-page" class="page" hidden>
+    <div class="report">
+      <div class="report-head">
+        <p id="score"></p>
+        <button type="button" id="run" class="solid">Run checks again</button>
+      </div>
+      <div id="grids" class="grids"></div>
+      <div id="lists" class="lists"></div>
+    </div>
+    <aside class="side" id="evidence" aria-live="polite"></aside>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
